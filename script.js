@@ -120,15 +120,21 @@ function animateValue(element, start, end, duration) {
 }
 
 // ===========================
-// TYPING ANIMATION (Multiple messages)
+// TYPING ANIMATION
 // ===========================
 
 function initTypingAnimation() {
-    const typingElement = document.querySelector('.typing-text');
+    const typingElement = document.getElementById('typingText');
+    const typingPrefix = document.querySelector('.typing-prefix');
     
     if (!typingElement) return;
     
-    const texts = typingElement.getAttribute('data-texts').split(',');
+    // Les textes à afficher
+    const texts = [
+        { text: "Hello ,I'm Bakary Diassy", showPrefix: true },  // Première phrase avec Hello
+        { text: "Aka L'alchimiste du code", showPrefix: false }  // Deuxième phrase sans Hello
+    ];
+    
     let textIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -136,26 +142,52 @@ function initTypingAnimation() {
     function type() {
         const currentText = texts[textIndex];
         
+        // Gérer l'affichage du préfixe "Hello, "
+        // On le rend transparent mais il garde sa place
+        if (currentText.showPrefix) {
+            typingPrefix.style.visibility = 'visible';
+        } else {
+            typingPrefix.style.visibility = 'hidden';
+        }
+        
         if (isDeleting) {
-            typingElement.textContent = currentText.substring(0, charIndex - 1);
+            typingElement.textContent = currentText.text.substring(0, charIndex - 1);
             charIndex--;
         } else {
-            typingElement.textContent = currentText.substring(0, charIndex + 1);
+            typingElement.textContent = currentText.text.substring(0, charIndex + 1);
             charIndex++;
+        }
+        
+        // Changer la couleur selon la phrase
+        // Première phrase: "Hello ," en blanc, "I'm Bakary Diassy" en rouge
+        // Deuxième phrase: tout en blanc
+        if (textIndex === 0) {
+            const helloPart = "Hello ,";
+            const typedPart = typingElement.textContent;
+            
+            if (typedPart.length <= helloPart.length) {
+                typingElement.style.color = 'var(--color-text)';
+            } else {
+                // Créer le HTML avec les couleurs
+                const helloHtml = `<span style="color: var(--color-text)">${helloPart}</span>`;
+                const redPart = typedPart.substring(helloPart.length);
+                typingElement.innerHTML = helloHtml + `<span style="color: var(--color-accent)">${redPart}</span>`;
+            }
+        } else {
+            typingElement.style.color = 'var(--color-text)';
         }
         
         // Déterminer la vitesse
         let typeSpeed = isDeleting ? 30 : 50;
         
         // Si le texte est complet
-        if (!isDeleting && charIndex === currentText.length) {
-            // Pause avant de commencer à effacer
-            typeSpeed = 2000;
+        if (!isDeleting && charIndex === currentText.text.length) {
+            typeSpeed = 3000;  // Attendre 3 secondes
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
-            // Passer au message suivant
-            isDeleting = false;
+            // Passer au message suivant ou recommencer
             textIndex = (textIndex + 1) % texts.length;
+            isDeleting = false;
             typeSpeed = 500;
         }
         

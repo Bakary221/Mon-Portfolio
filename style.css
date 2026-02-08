@@ -70,6 +70,13 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.15;
     letter-spacing: -2px;
     display: inline;
+    white-space: nowrap;
+    color: var(--color-text);
+}
+
+.hero-title .typing-wrapper {
+    display: inline;
+    white-space: nowrap;
 }
 
 .hero-title .typing-text {
@@ -77,8 +84,8 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -2px;
-    color: var(--color-accent);
     display: inline;
+    color: var(--color-accent);
 }
 
 .hero-title .typing-text::after {
@@ -173,6 +180,24 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--color-accent);
 }
 
+.nav-cta {
+    background: var(--color-accent);
+    color: white !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.nav-cta:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+}
+
+.nav-cta::after {
+    display: none !important;
+}
+
 /* ===========================
    HERO SECTION
    =========================== */
@@ -222,6 +247,12 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 550px;
 }
 
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
 .cta-button {
     display: inline-flex;
     align-items: center;
@@ -242,6 +273,16 @@ h1, h2, h3, h4, h5, h6 {
 .cta-button:hover {
     background: var(--color-accent-hover);
     transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 87, 87, 0.3);
+}
+
+.cta-secondary {
+    background: transparent;
+    border: 2px solid var(--color-accent);
+}
+
+.cta-secondary:hover {
+    background: var(--color-accent);
     box-shadow: 0 10px 30px rgba(255, 87, 87, 0.3);
 }
 
@@ -710,12 +751,6 @@ section {
     color: var(--color-accent);
 }
 
-.social-links-vertical {
-    display: flex;
-    gap: 1rem;
-    margin-top: 0.5rem;
-}
-
 /* Responsive pour le formulaire */
 @media (max-width: 768px) {
     .contact-container {
@@ -795,43 +830,6 @@ section {
 
 .contact-item a:hover {
     color: var(--color-accent);
-}
-
-.social-links {
-    display: flex;
-    gap: 1.5rem;
-    justify-content: center;
-    margin-bottom: 3rem;
-}
-
-.social-link {
-    width: 50px;
-    height: 50px;
-    background: var(--color-bg-card);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition-smooth);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    text-decoration: none;
-}
-
-.social-link svg {
-    width: 22px;
-    height: 22px;
-    color: var(--color-text-muted);
-    transition: var(--transition-smooth);
-}
-
-.social-link:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    transform: translateY(-3px);
-}
-
-.social-link:hover svg {
-    color: white;
 }
 
 /* ===========================
