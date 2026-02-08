@@ -233,10 +233,28 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-title .subtitle {
     display: block;
-    font-size: 2rem;
-    font-weight: 600;
+    font-size: 2.5rem;
+    font-weight: 800;
     color: var(--color-text-muted);
     margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+    .hero-title .subtitle {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title .subtitle {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title .subtitle {
+        font-size: 1.3rem;
+    }
 }
 
 .hero-description {
@@ -251,6 +269,13 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+    .hero-buttons {
+        justify-content: center;
+    }
 }
 
 .cta-button {

@@ -160,7 +160,7 @@ function initTypingAnimation() {
         
         // Changer la couleur selon la phrase
         // Première phrase: "Hello ," en blanc, "I'm Bakary Diassy" en rouge
-        // Deuxième phrase: tout en blanc
+        // Deuxième phrase: "Aka" en blanc, "L'alchimiste du code" en rouge
         if (textIndex === 0) {
             const helloPart = "Hello ,";
             const typedPart = typingElement.textContent;
@@ -174,7 +174,17 @@ function initTypingAnimation() {
                 typingElement.innerHTML = helloHtml + `<span style="color: var(--color-accent)">${redPart}</span>`;
             }
         } else {
-            typingElement.style.color = 'var(--color-text)';
+            const akaPart = "Aka";
+            const typedPart = typingElement.textContent;
+            
+            if (typedPart.length <= akaPart.length) {
+                typingElement.style.color = 'var(--color-text)';
+            } else {
+                // Créer le HTML avec les couleurs
+                const akaHtml = `<span style="color: var(--color-text)">${akaPart}</span>`;
+                const redPart = typedPart.substring(akaPart.length);
+                typingElement.innerHTML = akaHtml + `<span style="color: var(--color-accent)">${redPart}</span>`;
+            }
         }
         
         // Déterminer la vitesse
