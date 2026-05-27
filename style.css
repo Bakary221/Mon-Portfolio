@@ -13,6 +13,7 @@
     --color-accent-hover: #ff6b6b;
     --color-gradient-start: #ff5757;
     --color-gradient-end: #ff8a8a;
+    --color-navbar-bg: rgba(26, 29, 41, 0.95);
     
     /* Typographie */
     --font-primary: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -27,6 +28,20 @@
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.light-mode {
+    /* Couleurs principales - Mode Clair */
+    --color-bg: #f9fafb;
+    --color-bg-light: #f3f4f6;
+    --color-bg-card: #ffffff;
+    --color-text: #111827;
+    --color-text-muted: #4b5563;
+    --color-accent: #e11d48;
+    --color-accent-hover: #be123c;
+    --color-gradient-start: #e11d48;
+    --color-gradient-end: #fb7185;
+    --color-navbar-bg: rgba(249, 250, 251, 0.95);
 }
 
 /* Import des polices Google Fonts */
@@ -112,7 +127,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 0;
     left: 0;
     right: 0;
-    background: rgba(26, 29, 41, 0.95);
+    background: var(--color-navbar-bg);
     backdrop-filter: blur(10px);
     z-index: 1000;
     padding: 1.2rem 0;
@@ -143,6 +158,46 @@ h1, h2, h3, h4, h5, h6 {
     list-style: none;
     gap: 2.5rem;
     align-items: center;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-left: 2rem;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--color-text);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-size: 1.1rem;
+}
+
+:root.light-mode .control-btn {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.lang-text {
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: var(--font-primary);
 }
 
 .nav-links a {
@@ -299,10 +354,12 @@ h1, h2, h3, h4, h5, h6 {
 .cta-secondary {
     background: transparent;
     border: 2px solid var(--color-accent);
+    color: var(--color-text);
 }
 
 .cta-secondary:hover {
     background: var(--color-accent);
+    color: white;
     box-shadow: 0 10px 30px rgba(255, 87, 87, 0.3);
 }
 

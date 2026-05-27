@@ -14,12 +14,20 @@
         <div class="container">
             <div class="logo">Alchimiste</div>
             <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
             </ul>
+            <div class="controls">
+                <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="lang-toggle" class="control-btn" aria-label="Toggle Language">
+                    <span class="lang-text">EN</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -31,14 +39,14 @@
                     <span class="typing-prefix"></span>
                     <span class="typing-text" id="typingText"></span>
                 </h1>
-                <span class="subtitle">Développeur Web / Mobile Fullstack</span>
-                <p class="hero-description">
+                <span class="subtitle" data-i18n="hero_subtitle">Développeur Web / Mobile Fullstack</span>
+                <p class="hero-description" data-i18n="hero_desc">
                     Passionné par le développement web et mobile, j'aime créer des applications 
                     fonctionnelles et esthétiques, en combinant efficacité, performance et expérience utilisateur.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="cta-button">Voir mes projets</a>
-                    <a href="Cv_Bakary_Diassy_fullstack.pdf" class="cta-button cta-secondary" target="_blank">Télécharger CV</a>
+                    <a href="#projects" class="cta-button" data-i18n="hero_btn_projects">Voir mes projets</a>
+                    <a href="Cv_Bakary_Diassy_fullstack.pdf" class="cta-button cta-secondary" target="_blank" data-i18n="hero_btn_cv">Télécharger CV</a>
                 </div>
             </div>
             <div class="timeline-decoration">
@@ -59,17 +67,17 @@
     <section id="about" class="about">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">À propos</span>
-                <h2>Qui suis-je ?</h2>
+                <span class="section-label" data-i18n="about_label">À propos</span>
+                <h2 data-i18n="about_title">Qui suis-je ?</h2>
             </div>
             <div class="about-content">
                 <div class="about-text">
-                    <p>
+                    <p data-i18n="about_p1">
                         Développeur fullstack passionné, je me spécialise dans la création d'applications 
                         web et mobile modernes et performantes. Mon approche combine une expertise technique 
                         solide avec une attention particulière portée à l'expérience utilisateur.
                     </p>
-                    <p>
+                    <p data-i18n="about_p2">
                         Je travaille avec des technologies modernes pour développer des solutions innovantes 
                         qui répondent aux besoins réels des utilisateurs, tout en maintenant un code propre 
                         et maintenable.
@@ -94,8 +102,8 @@
     <section id="skills" class="skills">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Compétences</span>
-                <h2>Tech Stack</h2>
+                <span class="section-label" data-i18n="skills_label">Compétences</span>
+                <h2 data-i18n="skills_title">Tech Stack</h2>
             </div>
             
             <div class="skills-grid">
@@ -107,8 +115,8 @@
                             <path d="M7 7h10M7 12h10M7 17h10"/>
                         </svg>
                     </div>
-                    <h3>Développement Frontend</h3>
-                    <p>Création d'interfaces utilisateur modernes et responsives</p>
+                    <h3 data-i18n="skills_front_title">Développement Frontend</h3>
+                    <p data-i18n="skills_front_desc">Création d'interfaces utilisateur modernes et responsives</p>
                     <div class="tech-tags">
                         <a href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" class="tech-icon" title="HTML5 Docs"><i class="fab fa-html5"></i></a>
                         <a href="https://developer.mozilla.org/fr/docs/Web/CSS" target="_blank" class="tech-icon" title="CSS3 Docs"><i class="fab fa-css3-alt"></i></a>
@@ -126,8 +134,8 @@
                             <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
                         </svg>
                     </div>
-                    <h3>Développement Backend</h3>
-                    <p>Architecture serveur et gestion de bases de données</p>
+                    <h3 data-i18n="skills_back_title">Développement Backend</h3>
+                    <p data-i18n="skills_back_desc">Architecture serveur et gestion de bases de données</p>
                     <div class="tech-tags">
                         <a href="https://www.php.net/docs.php" target="_blank" class="tech-icon" title="PHP Docs"><i class="fab fa-php"></i></a>
                         <a href="https://docs.oracle.com/fr/java" target="_blank" class="tech-icon" title="Java Docs"><i class="fab fa-java"></i></a>
@@ -150,8 +158,8 @@
                             <path d="M12 6v6l4 2"/>
                         </svg>
                     </div>
-                    <h3>DevOps & Mobile</h3>
-                    <p>Intégration continue, déploiement et développement mobile</p>
+                    <h3 data-i18n="skills_devops_title">DevOps & Mobile</h3>
+                    <p data-i18n="skills_devops_desc">Intégration continue, déploiement et développement mobile</p>
                     <div class="tech-tags">
                         <a href="https://git-scm.com/doc" target="_blank" class="tech-icon" title="Git Docs"><i class="fab fa-git-alt"></i></a>
                         <a href="https://docs.github.com/fr" target="_blank" class="tech-icon" title="GitHub Docs"><i class="fab fa-github"></i></a>
@@ -192,8 +200,8 @@
     <section id="projects" class="projects">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Réalisations</span>
-                <h2>Mes Projets</h2>
+                <span class="section-label" data-i18n="projects_label">Réalisations</span>
+                <h2 data-i18n="projects_title">Mes Projets</h2>
             </div>
 
             <div class="projects-grid">
@@ -201,7 +209,7 @@
                 <div class="project-card">
                     <div class="project-number">01</div>
                     <h3>QuizBoard</h3>
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="project_quiz_desc">
                         Plateforme complète de gestion de quiz avec suivi des scores des participants. 
                         Interface intuitive permettant la création, l'administration et l'analyse de quiz en temps réel.
                     </p>
@@ -229,7 +237,7 @@
                 <div class="project-card">
                     <div class="project-number">02</div>
                     <h3>EduSphere</h3>
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="project_edu_desc">
                         Application web pour la gestion de bootcamps, formations et apprenants. 
                         Système complet de gestion des promotions, suivi de progression et administration éducative.
                     </p>
@@ -250,7 +258,7 @@
                             <span class="tech-icon small"><i class="fas fa-cogs"></i></span>
                         </div>
                     </div>
-                    <div class="project-link disabled">
+                    <div class="project-link disabled" data-i18n="project_status_dev">
                         En développement
                     </div>
                 </div>
@@ -259,7 +267,7 @@
                 <div class="project-card">
                     <div class="project-number">03</div>
                     <h3>Maxit (Sonatel)</h3>
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="project_maxit_desc">
                         Développement de mini-applications pour l'écosystème Maxit en utilisant les technologies Tencent Cloud. Focus sur la partie développement applicatif.
                     </p>
                     <div class="project-tech">
@@ -268,7 +276,7 @@
                             <a href="https://www.tencentcloud.com/" target="_blank" class="tech-icon small" title="Tencent Cloud"><i class="fas fa-cloud"></i></a>
                         </div>
                     </div>
-                    <div class="project-link disabled">
+                    <div class="project-link disabled" data-i18n="project_status_dev">
                         En développement
                     </div>
                 </div>
@@ -292,8 +300,8 @@
     <section id="contact" class="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Contact</span>
-                <h2>Une idée ? Un projet ?</h2>
+                <span class="section-label" data-i18n="contact_label">Contact</span>
+                <h2 data-i18n="contact_title">Une idée ? Un projet ?</h2>
             </div>
 
             <div class="contact-container">
@@ -301,24 +309,24 @@
                 <form class="contact-form" id="contactForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="name">Nom</label>
-                            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                            <label for="name" data-i18n="form_name">Nom</label>
+                            <input type="text" id="name" name="name" placeholder="Votre nom" required data-i18n-placeholder="form_name_ph">
                         </div>
                         <div class="form-group">
-                            <label for="email">Email</label>
+                            <label for="email" data-i18n="form_email">Email</label>
                             <input type="email" id="email" name="email" placeholder="votre@email.com" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="subject">Sujet</label>
-                        <input type="text" id="subject" name="subject" placeholder="Sujet de votre message" required>
+                        <label for="subject" data-i18n="form_subject">Sujet</label>
+                        <input type="text" id="subject" name="subject" placeholder="Sujet de votre message" required data-i18n-placeholder="form_subject_ph">
                     </div>
                     <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet ou idée..." required></textarea>
+                        <label for="message" data-i18n="form_message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet ou idée..." required data-i18n-placeholder="form_message_ph"></textarea>
                     </div>
                     <button type="submit" class="cta-button submit-btn">
-                        <span>Envoyer le message</span>
+                        <span data-i18n="form_submit">Envoyer le message</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
                             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
                         </svg>
@@ -360,8 +368,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h4>Localisation</h4>
-                            <p>Dakar, Sénégal</p>
+                            <h4 data-i18n="contact_loc">Localisation</h4>
+                            <p data-i18n="contact_loc_value">Dakar, Sénégal</p>
                         </div>
                     </div>
 
@@ -413,7 +421,7 @@
                     <div class="footer-logo">
                         <span class="logo-text">Alchimiste</span>
                     </div>
-                    <p class="footer-description">
+                    <p class="footer-description" data-i18n="footer_desc">
                         Développeur Fullstack passionné, spécialisé dans la création 
                         d'applications web et mobile modernes et performantes.
                     </p>
@@ -435,34 +443,34 @@
 
                 <!-- Liens rapides -->
                 <div class="footer-links-section">
-                    <h4>Liens Rapides</h4>
+                    <h4 data-i18n="footer_quick_links">Liens Rapides</h4>
                     <ul class="footer-links">
-                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Accueil</a></li>
-                        <li><a href="#about"><i class="fas fa-chevron-right"></i> À propos</a></li>
-                        <li><a href="#skills"><i class="fas fa-chevron-right"></i> Compétences</a></li>
-                        <li><a href="#projects"><i class="fas fa-chevron-right"></i> Projets</a></li>
-                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> <span data-i18n="nav_home">Accueil</span></a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> <span data-i18n="nav_about">À propos</span></a></li>
+                        <li><a href="#skills"><i class="fas fa-chevron-right"></i> <span data-i18n="nav_skills">Compétences</span></a></li>
+                        <li><a href="#projects"><i class="fas fa-chevron-right"></i> <span data-i18n="nav_projects">Projets</span></a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> <span data-i18n="nav_contact">Contact</span></a></li>
                     </ul>
                 </div>
 
                 <!-- Projets -->
                 <div class="footer-links-section">
-                    <h4>Projets</h4>
+                    <h4 data-i18n="footer_projects">Projets</h4>
                     <ul class="footer-links">
                         <li><a href="https://quizzboard.com" target="_blank"><i class="fas fa-chevron-right"></i> QuizBoard</a></li>
                         <li><a href="#projects"><i class="fas fa-chevron-right"></i> EduSphere</a></li>
                         <li><a href="#projects"><i class="fas fa-chevron-right"></i> Maxit (Sonatel)</a></li>
-                        <li><a href="Cv_Bakary_Diassy_fullstack.pdf" target="_blank"><i class="fas fa-chevron-right"></i> Télécharger CV</a></li>
+                        <li><a href="Cv_Bakary_Diassy_fullstack.pdf" target="_blank"><i class="fas fa-chevron-right"></i> <span data-i18n="hero_btn_cv">Télécharger CV</span></a></li>
                     </ul>
                 </div>
 
                 <!-- Contact info -->
                 <div class="footer-contact">
-                    <h4>Contact</h4>
+                    <h4 data-i18n="footer_contact">Contact</h4>
                     <ul class="footer-contact-list">
                         <li>
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>Dakar, Sénégal</span>
+                            <span data-i18n="contact_loc_value">Dakar, Sénégal</span>
                         </li>
                         <li>
                             <a href="mailto:bakarydiassy28@gmail.com">
@@ -482,8 +490,8 @@
 
             <!-- Footer bottom -->
             <div class="footer-bottom">
-                <p>&copy; 2026 <strong>Bakary Diassy</strong>. Tous droits réservés.</p>
-                <p class="footer-made">Fait avec <i class="fas fa-heart" style="color: #ff5757;"></i> et <i class="fas fa-code"></i></p>
+                <p>&copy; 2026 <strong>Bakary Diassy</strong>. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+                <p class="footer-made"><span data-i18n="footer_made">Fait avec</span> <i class="fas fa-heart" style="color: #ff5757;"></i> <span data-i18n="footer_and">et</span> <i class="fas fa-code"></i></p>
             </div>
         </div>
     </footer>

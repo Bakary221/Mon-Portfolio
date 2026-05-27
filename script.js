@@ -365,11 +365,176 @@ function createMobileMenu() {
 }
 
 // ===========================
+// TRANSLATIONS & TOGGLES
+// ===========================
+
+const translations = {
+    fr: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_skills: "Skills",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        hero_subtitle: "Développeur Web / Mobile Fullstack",
+        hero_desc: "Passionné par le développement web et mobile, j'aime créer des applications fonctionnelles et esthétiques, en combinant efficacité, performance et expérience utilisateur.",
+        hero_btn_projects: "Voir mes projets",
+        hero_btn_cv: "Télécharger CV",
+        about_label: "À propos",
+        about_title: "Qui suis-je ?",
+        about_p1: "Développeur fullstack passionné, je me spécialise dans la création d'applications web et mobile modernes et performantes. Mon approche combine une expertise technique solide avec une attention particulière portée à l'expérience utilisateur.",
+        about_p2: "Je travaille avec des technologies modernes pour développer des solutions innovantes qui répondent aux besoins réels des utilisateurs, tout en maintenant un code propre et maintenable.",
+        skills_label: "Compétences",
+        skills_title: "Tech Stack",
+        skills_front_title: "Développement Frontend",
+        skills_front_desc: "Création d'interfaces utilisateur modernes et responsives",
+        skills_back_title: "Développement Backend",
+        skills_back_desc: "Architecture serveur et gestion de bases de données",
+        skills_devops_title: "DevOps & Mobile",
+        skills_devops_desc: "Intégration continue, déploiement et développement mobile",
+        projects_label: "Réalisations",
+        projects_title: "Mes Projets",
+        project_quiz_desc: "Plateforme complète de gestion de quiz avec suivi des scores des participants. Interface intuitive permettant la création, l'administration et l'analyse de quiz en temps réel.",
+        project_edu_desc: "Application web pour la gestion de bootcamps, formations et apprenants. Système complet de gestion des promotions, suivi de progression et administration éducative.",
+        project_maxit_desc: "Développement de mini-applications pour l'écosystème Maxit en utilisant les technologies Tencent Cloud. Focus sur la partie développement applicatif.",
+        project_status_dev: "En développement",
+        project_status_dev2: "En développement",
+        contact_label: "Contact",
+        contact_title: "Une idée ? Un projet ?",
+        form_name: "Nom",
+        form_name_ph: "Votre nom",
+        form_email: "Email",
+        form_subject: "Sujet",
+        form_subject_ph: "Sujet de votre message",
+        form_message: "Message",
+        form_message_ph: "Décrivez votre projet ou idée...",
+        form_submit: "Envoyer le message",
+        contact_loc: "Localisation",
+        contact_loc_value: "Dakar, Sénégal",
+        footer_desc: "Développeur Fullstack passionné, spécialisé dans la création d'applications web et mobile modernes et performantes.",
+        footer_quick_links: "Liens Rapides",
+        footer_projects: "Projets",
+        footer_contact: "Contact",
+        footer_rights: "Tous droits réservés.",
+        footer_made: "Fait avec",
+        footer_and: "et"
+    },
+    en: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_skills: "Skills",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        hero_subtitle: "Fullstack Web / Mobile Developer",
+        hero_desc: "Passionate about web and mobile development, I love creating functional and aesthetic applications, combining efficiency, performance, and user experience.",
+        hero_btn_projects: "View my projects",
+        hero_btn_cv: "Download CV",
+        about_label: "About",
+        about_title: "Who am I?",
+        about_p1: "Passionate fullstack developer, I specialize in creating modern and high-performance web and mobile applications. My approach combines solid technical expertise with a strong focus on user experience.",
+        about_p2: "I work with modern technologies to develop innovative solutions that meet real user needs, while maintaining clean and maintainable code.",
+        skills_label: "Skills",
+        skills_title: "Tech Stack",
+        skills_front_title: "Frontend Development",
+        skills_front_desc: "Creating modern and responsive user interfaces",
+        skills_back_title: "Backend Development",
+        skills_back_desc: "Server architecture and database management",
+        skills_devops_title: "DevOps & Mobile",
+        skills_devops_desc: "Continuous integration, deployment, and mobile development",
+        projects_label: "Achievements",
+        projects_title: "My Projects",
+        project_quiz_desc: "Complete quiz management platform with participant score tracking. Intuitive interface allowing real-time creation, administration, and analysis of quizzes.",
+        project_edu_desc: "Web application for managing bootcamps, training, and learners. Complete system for managing cohorts, tracking progress, and educational administration.",
+        project_maxit_desc: "Development of mini-applications for the Maxit ecosystem using Tencent Cloud technologies. Focus on the application development part.",
+        project_status_dev: "In development",
+        project_status_dev2: "In development",
+        contact_label: "Contact",
+        contact_title: "An idea? A project?",
+        form_name: "Name",
+        form_name_ph: "Your name",
+        form_email: "Email",
+        form_subject: "Subject",
+        form_subject_ph: "Subject of your message",
+        form_message: "Message",
+        form_message_ph: "Describe your project or idea...",
+        form_submit: "Send message",
+        contact_loc: "Location",
+        contact_loc_value: "Dakar, Senegal",
+        footer_desc: "Passionate Fullstack Developer, specialized in creating modern and high-performance web and mobile applications.",
+        footer_quick_links: "Quick Links",
+        footer_projects: "Projects",
+        footer_contact: "Contact",
+        footer_rights: "All rights reserved.",
+        footer_made: "Made with",
+        footer_and: "and"
+    }
+};
+
+function initToggles() {
+    // Theme
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeBtn.querySelector('i');
+    
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.documentElement.classList.add('light-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+    }
+
+    themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('light-mode');
+        if (document.documentElement.classList.contains('light-mode')) {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+        } else {
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+
+    // Language
+    const langBtn = document.getElementById('lang-toggle');
+    const langText = langBtn.querySelector('.lang-text');
+    
+    let currentLang = localStorage.getItem('language') || 'fr';
+    langText.textContent = currentLang === 'fr' ? 'EN' : 'FR';
+    
+    function applyTranslations(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (translations[lang] && translations[lang][key]) {
+                el.placeholder = translations[lang][key];
+            }
+        });
+    }
+
+    applyTranslations(currentLang);
+
+    langBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'fr' ? 'en' : 'fr';
+        langText.textContent = currentLang === 'fr' ? 'EN' : 'FR';
+        localStorage.setItem('language', currentLang);
+        applyTranslations(currentLang);
+    });
+}
+
+// ===========================
 // INITIALISATION
 // ===========================
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Portfolio Bakary Diassy - Chargé avec succès! 🚀');
+    
+    // Initialiser les toggles
+    initToggles();
     
     // Initialiser le menu mobile
     createMobileMenu();
