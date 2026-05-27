@@ -43,7 +43,7 @@ window.addEventListener('scroll', () => {
 });
 
 // ===========================
-// ACTIVE NAVIGATION LINKS
+// ACTIVE NAVIGATION LINKS & TIMELINE DOTS
 // ===========================
 
 const sections = document.querySelectorAll('section[id]');
@@ -54,21 +54,35 @@ function highlightNavigation() {
     
     sections.forEach(section => {
         const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 100;
+        const sectionTop = section.offsetTop - 120;
         const sectionId = section.getAttribute('id');
         
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            // Navbar links highlighting
             navLinks.forEach(link => {
                 link.classList.remove('active');
                 if (link.getAttribute('href') === `#${sectionId}`) {
                     link.classList.add('active');
                 }
             });
+            
+            // Timeline dots highlighting
+            const timelineDecorations = document.querySelectorAll('.timeline-decoration');
+            timelineDecorations.forEach(deco => {
+                const dots = deco.querySelectorAll('.timeline-dot');
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.getAttribute('href') === `#${sectionId}`) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
         }
     });
 }
 
 window.addEventListener('scroll', highlightNavigation);
+window.addEventListener('load', highlightNavigation);
 
 // ===========================
 // SCROLL ANIMATIONS

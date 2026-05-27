@@ -41,12 +41,16 @@
                     <a href="Cv_Bakary_Diassy_fullstack.pdf" class="cta-button cta-secondary" target="_blank">Télécharger CV</a>
                 </div>
             </div>
-            <div class="hero-decoration">
-                <div class="timeline-dot active"></div>
+            <div class="timeline-decoration">
+                <a href="#home" class="timeline-dot active" title="Accueil"></a>
                 <div class="timeline-line"></div>
-                <div class="timeline-dot"></div>
+                <a href="#about" class="timeline-dot" title="À propos"></a>
                 <div class="timeline-line"></div>
-                <div class="timeline-dot"></div>
+                <a href="#skills" class="timeline-dot" title="Compétences"></a>
+                <div class="timeline-line"></div>
+                <a href="#projects" class="timeline-dot" title="Projets"></a>
+                <div class="timeline-line"></div>
+                <a href="#contact" class="timeline-dot" title="Contact"></a>
             </div>
         </div>
     </section>
@@ -71,6 +75,17 @@
                         et maintenable.
                     </p>
                 </div>
+            </div>
+            <div class="timeline-decoration">
+                <a href="#home" class="timeline-dot" title="Accueil"></a>
+                <div class="timeline-line"></div>
+                <a href="#about" class="timeline-dot active" title="À propos"></a>
+                <div class="timeline-line"></div>
+                <a href="#skills" class="timeline-dot" title="Compétences"></a>
+                <div class="timeline-line"></div>
+                <a href="#projects" class="timeline-dot" title="Projets"></a>
+                <div class="timeline-line"></div>
+                <a href="#contact" class="timeline-dot" title="Contact"></a>
             </div>
         </div>
     </section>
@@ -118,16 +133,10 @@
                         <a href="https://docs.oracle.com/fr/java" target="_blank" class="tech-icon" title="Java Docs"><i class="fab fa-java"></i></a>
                         <a href="https://laravel.com/docs" target="_blank" class="tech-icon" title="Laravel Docs"><i class="fab fa-laravel"></i></a>
                         <a href="https://spring.io/projects/spring-boot" target="_blank" class="tech-icon" title="Spring Boot Docs">
-                            <svg viewBox="0 0 24 24" class="custom-icon spring-boot">
-                                <path fill="#6DB33F" d="M7.75 2.5h8.5c3.56 0 6.45 2.91 6.45 6.45v6.1c0 3.56-2.89 6.45-6.45 6.45H7.75c-3.56 0-6.45-2.89-6.45-6.45v-6.1C1.3 5.41 4.19 2.5 7.75 2.5zm-.75 6.1c0-.83.67-1.5 1.5-1.5h2.5c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5h-2.5c-.83 0-1.5-.67-1.5-1.5v-5zm4.5 2c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5z"/>
-                                <circle fill="#6DB33F" cx="15" cy="16" r="2"/>
-                                <text x="7" y="13" font-family="Arial" font-size="4" font-weight="bold" fill="white">S</text>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" class="custom-icon" alt="Spring Boot">
                         </a>
                         <a href="https://docs.nestjs.com" target="_blank" class="tech-icon" title="NestJS Docs">
-                            <svg viewBox="0 0 24 24" fill="#E63546" class="custom-icon">
-                                <path d="M13.483 0a1 1 0 00-.788.293l-5.6 8.088-4.346-5.244a1 1 0 00-1.608 0L2.222 9.63a1 1 0 00-.222.612V20a1 1 0 001 1h18a1 1 0 001-1V4.243a1 1 0 00-.222-.612l-4.9-5.9a1 1 0 00-1.608 0l-2.49 3.007z"/>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" class="custom-icon" alt="NestJS">
                         </a>
                         <a href="https://dev.mysql.com/doc" target="_blank" class="tech-icon" title="SQL Docs"><i class="fas fa-database"></i></a>
                     </div>
@@ -148,28 +157,33 @@
                         <a href="https://docs.github.com/fr" target="_blank" class="tech-icon" title="GitHub Docs"><i class="fab fa-github"></i></a>
                         <a href="https://docs.docker.com" target="_blank" class="tech-icon" title="Docker Docs"><i class="fab fa-docker"></i></a>
                         <a href="https://docs.flutter.dev" target="_blank" class="tech-icon" title="Flutter Docs">
-                            <svg viewBox="0 0 24 24" fill="#42A5F5" class="custom-icon">
-                                <path d="M12.81 3.37L2.52 20.34C1.78 22.16 3.66 24 5.56 23.49L15.04 21.07C17.16 20.5 19.43 21.54 20.45 23.45C21.42 25.27 19.67 27.1 17.89 26.26L6.09 22.34C4.39 21.78 3.21 20.22 3.65 18.42L12.81 3.37z"/>
-                                <path fill="#42A5F5" d="M22.38 14.26L17.03 8.5C16.24 7.52 14.85 7.06 13.48 7.28L8.16 8.29C6.82 8.56 5.84 9.71 5.91 11.05L6.63 18.26C6.73 19.97 8.42 21.27 10.09 20.72L15.55 19.03C17.05 18.53 18.23 17.32 18.62 15.83L22.38 14.26z"/>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" class="custom-icon" alt="Flutter">
+                        </a>
+                        <a href="https://reactnative.dev/docs/getting-started" target="_blank" class="tech-icon" title="React Native Docs">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" class="custom-icon" alt="React Native">
                         </a>
                         <a href="https://firebase.google.com/docs" target="_blank" class="tech-icon" title="Firebase Docs">
-                            <svg viewBox="0 0 24 24" fill="#FFCA28" class="custom-icon">
-                                <path d="M3.89 15.673L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" class="custom-icon" alt="Firebase">
                         </a>
                         <a href="https://en.cppreference.com/w/c" target="_blank" class="tech-icon" title="C Docs">
-                            <svg viewBox="0 0 24 24" fill="#A8B9CC" class="custom-icon">
-                                <path d="M9.5 2A1.5 1.5 0 0011 3.5v13A1.5 1.5 0 009.5 18h-5a1.5 1.5 0 00-1.5 1.5v-1.5A2.5 2.5 0 015 14.5h4a2.5 2.5 0 012.5 2.5v1.5a1.5 1.5 0 001.5 1.5h5a1.5 1.5 0 001.5-1.5v-13A1.5 1.5 0 0014.5 2h-5z"/>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" class="custom-icon" alt="C">
                         </a>
                         <a href="https://en.cppreference.com/w/cpp" target="_blank" class="tech-icon" title="C++ Docs">
-                            <svg viewBox="0 0 24 24" fill="#00599C" class="custom-icon">
-                                <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 16.54V8.91l7 3.5v7.63l-7-3.5zm9 3.5v-7.63l7-3.5v7.64l-7 3.49z"/>
-                            </svg>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" class="custom-icon" alt="C++">
                         </a>
                     </div>
                 </div>
+            </div>
+            <div class="timeline-decoration">
+                <a href="#home" class="timeline-dot" title="Accueil"></a>
+                <div class="timeline-line"></div>
+                <a href="#about" class="timeline-dot" title="À propos"></a>
+                <div class="timeline-line"></div>
+                <a href="#skills" class="timeline-dot active" title="Compétences"></a>
+                <div class="timeline-line"></div>
+                <a href="#projects" class="timeline-dot" title="Projets"></a>
+                <div class="timeline-line"></div>
+                <a href="#contact" class="timeline-dot" title="Contact"></a>
             </div>
         </div>
     </section>
@@ -228,9 +242,7 @@
                         <div class="tech-category">
                             <span class="tech-label">Backend</span>
                             <a href="https://docs.nestjs.com" target="_blank" class="tech-icon small" title="NestJS Docs">
-                                <svg viewBox="0 0 24 24" fill="#E63546" class="custom-icon small">
-                                    <path d="M13.483 0a1 1 0 00-.788.293l-5.6 8.088-4.346-5.244a1 1 0 00-1.608 0L2.222 9.63a1 1 0 00-.222.612V20a1 1 0 001 1h18a1 1 0 001-1V4.243a1 1 0 00-.222-.612l-4.9-5.9a1 1 0 00-1.608 0l-2.49 3.007z"/>
-                                </svg>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" class="custom-icon small" alt="NestJS">
                             </a>
                         </div>
                         <div class="tech-category">
@@ -242,14 +254,36 @@
                         En développement
                     </div>
                 </div>
+
+                <!-- Maxit Project -->
+                <div class="project-card">
+                    <div class="project-number">03</div>
+                    <h3>Maxit (Sonatel)</h3>
+                    <p class="project-description">
+                        Développement de mini-applications pour l'écosystème Maxit en utilisant les technologies Tencent Cloud. Focus sur la partie développement applicatif.
+                    </p>
+                    <div class="project-tech">
+                        <div class="tech-category">
+                            <span class="tech-label">Cloud & Outils</span>
+                            <a href="https://www.tencentcloud.com/" target="_blank" class="tech-icon small" title="Tencent Cloud"><i class="fas fa-cloud"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-link disabled">
+                        En développement
+                    </div>
+                </div>
             </div>
 
-            <div class="timeline-decoration right">
-                <div class="timeline-dot"></div>
+            <div class="timeline-decoration">
+                <a href="#home" class="timeline-dot" title="Accueil"></a>
                 <div class="timeline-line"></div>
-                <div class="timeline-dot"></div>
+                <a href="#about" class="timeline-dot" title="À propos"></a>
                 <div class="timeline-line"></div>
-                <div class="timeline-dot active"></div>
+                <a href="#skills" class="timeline-dot" title="Compétences"></a>
+                <div class="timeline-line"></div>
+                <a href="#projects" class="timeline-dot active" title="Projets"></a>
+                <div class="timeline-line"></div>
+                <a href="#contact" class="timeline-dot" title="Contact"></a>
             </div>
         </div>
     </section>
@@ -356,6 +390,17 @@
                     </div>
                 </div>
             </div>
+            <div class="timeline-decoration">
+                <a href="#home" class="timeline-dot" title="Accueil"></a>
+                <div class="timeline-line"></div>
+                <a href="#about" class="timeline-dot" title="À propos"></a>
+                <div class="timeline-line"></div>
+                <a href="#skills" class="timeline-dot" title="Compétences"></a>
+                <div class="timeline-line"></div>
+                <a href="#projects" class="timeline-dot" title="Projets"></a>
+                <div class="timeline-line"></div>
+                <a href="#contact" class="timeline-dot active" title="Contact"></a>
+            </div>
         </div>
     </section>
 
@@ -406,6 +451,7 @@
                     <ul class="footer-links">
                         <li><a href="https://quizzboard.com" target="_blank"><i class="fas fa-chevron-right"></i> QuizBoard</a></li>
                         <li><a href="#projects"><i class="fas fa-chevron-right"></i> EduSphere</a></li>
+                        <li><a href="#projects"><i class="fas fa-chevron-right"></i> Maxit (Sonatel)</a></li>
                         <li><a href="Cv_Bakary_Diassy_fullstack.pdf" target="_blank"><i class="fas fa-chevron-right"></i> Télécharger CV</a></li>
                     </ul>
                 </div>

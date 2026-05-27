@@ -62,6 +62,7 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
+    position: relative;
 }
 
 .hero-title .typing-prefix {
@@ -99,10 +100,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-accent);
 }
 
 /* ===========================
@@ -137,10 +135,7 @@ h1, h2, h3, h4, h5, h6 {
 .logo {
     font-family: 'Sora', sans-serif;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-accent);
 }
 
 .nav-links {
@@ -311,21 +306,21 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 10px 30px rgba(255, 87, 87, 0.3);
 }
 
-/* Timeline Decoration */
-.hero-decoration {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-}
-
 .timeline-dot {
+    display: inline-block;
     width: 14px;
     height: 14px;
     border: 2px solid var(--color-text-muted);
     border-radius: 50%;
     background: transparent;
     transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.timeline-dot:hover {
+    border-color: var(--color-accent);
+    background: rgba(255, 87, 87, 0.2);
+    transform: scale(1.25);
 }
 
 .timeline-dot.active {
@@ -337,9 +332,7 @@ h1, h2, h3, h4, h5, h6 {
 .timeline-line {
     width: 2px;
     height: 60px;
-    background: linear-gradient(to bottom, 
-        rgba(255, 87, 87, 0.3), 
-        rgba(255, 87, 87, 0.05));
+    background: rgba(255, 87, 87, 0.3);
 }
 
 /* ===========================
@@ -414,6 +407,12 @@ section {
     width: 100%;
 }
 
+@media (min-width: 1025px) {
+    .skills-grid {
+        padding-right: 5rem;
+    }
+}
+
 .skill-card {
     background: var(--color-bg-card);
     padding: 2.5rem;
@@ -435,7 +434,7 @@ section {
 .skill-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+    background: var(--color-accent);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -495,22 +494,23 @@ section {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: rgba(255, 87, 87, 0.1);
-    border-radius: 8px;
-    font-size: 1.2rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 87, 87, 0.08);
+    border-radius: 10px;
+    font-size: 1.6rem;
     color: var(--color-accent);
-    border: 1px solid rgba(255, 87, 87, 0.2);
+    border: 1px solid rgba(255, 87, 87, 0.15);
     transition: var(--transition-smooth);
     cursor: pointer;
     text-decoration: none;
 }
 
 .tech-icon:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(255, 87, 87, 0.25);
-    background: rgba(255, 87, 87, 0.2);
+    background: rgba(255, 87, 87, 0.18);
+    border-color: rgba(255, 87, 87, 0.35);
 }
 
 /* Icônes dans les projets (plus petites) */
@@ -549,42 +549,17 @@ section {
 .project-tech .tech-icon .fa-bolt { color: #F7DF1E; }
 .project-tech .tech-icon .fa-cogs { color: var(--color-text-muted); }
 
-/* Icônes personnalisées SVG */
+/* Icônes personnalisées SVG/IMG */
 .custom-icon {
-    width: 20px;
-    height: 20px;
-    color: inherit;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    transition: var(--transition-smooth);
 }
 
 .tech-icon.small .custom-icon {
     width: 16px;
     height: 16px;
-}
-
-/* Style spécifique pour Spring Boot */
-.spring-boot {
-    width: 22px !important;
-    height: 22px !important;
-}
-
-/* Couleurs pour Flutter */
-.tech-icon .fa-flutter {
-    color: #42A5F5;
-}
-
-.tech-icon .fa-spring {
-    color: #6DB33F;
-}
-
-/* Style pour les liens d'icônes */
-.tech-icon {
-    text-decoration: none;
-}
-
-.tech-icon:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(255, 87, 87, 0.25);
-    background: rgba(255, 87, 87, 0.2);
 }
 
 /* Effet de survol spécifique pour les icônes avec liens */
@@ -594,7 +569,7 @@ section {
     transition: transform 0.2s ease;
 }
 
-/* Timeline decorations pour skills et projects */
+/* Timeline decorations pour toutes les sections */
 .timeline-decoration {
     position: absolute;
     display: flex;
@@ -604,16 +579,13 @@ section {
     right: 2rem;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 10;
 }
 
-.timeline-decoration.left {
-    display: none;
-}
-
-/* Masquer les decorations en mobile */
-@media (max-width: 768px) {
+/* Masquer les decorations sur tablettes et mobiles */
+@media (max-width: 1024px) {
     .timeline-decoration {
-        display: none;
+        display: none !important;
     }
 }
 
@@ -630,6 +602,12 @@ section {
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: 2.5rem;
     width: 100%;
+}
+
+@media (min-width: 1025px) {
+    .projects-grid {
+        padding-right: 5rem;
+    }
 }
 
 .project-card {
@@ -653,7 +631,7 @@ section {
     left: 0;
     width: 4px;
     height: 100%;
-    background: linear-gradient(to bottom, var(--color-gradient-start), var(--color-gradient-end));
+    background: var(--color-accent);
     opacity: 0;
     transition: var(--transition-smooth);
 }
@@ -1006,10 +984,7 @@ section {
     font-family: 'Sora', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-accent);
 }
 
 .footer-description {
@@ -1065,7 +1040,7 @@ section {
     left: 0;
     width: 40px;
     height: 3px;
-    background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
+    background: var(--color-accent);
     border-radius: 2px;
 }
 
@@ -1235,6 +1210,30 @@ section {
     }
 }
 
+@media (max-width: 768px) {
+    .footer-links-section,
+    .footer-contact {
+        display: none !important;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .footer-brand {
+        grid-column: span 1;
+        max-width: 100%;
+        text-align: center;
+        margin: 0 auto;
+    }
+    
+    .footer-description {
+        margin-bottom: 1.25rem;
+    }
+}
+
 /* ===========================
    RESPONSIVE
    =========================== */
@@ -1257,7 +1256,7 @@ section {
         max-width: 100%;
     }
     
-    .hero-decoration {
+    .timeline-decoration {
         display: none;
     }
     
